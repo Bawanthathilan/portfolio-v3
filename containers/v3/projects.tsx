@@ -27,6 +27,8 @@ type Project = {
   icon: string | null;
   web: string | null;
   github: string | null;
+  // Tags shown under the description, from the `tech` column
+  tech: string[] | null;
 };
 
 const ProjectCard = ({ p, i }: { p: Project; i: number }) => {
@@ -78,11 +80,25 @@ const ProjectCard = ({ p, i }: { p: Project; i: number }) => {
           <ArrowUpRight className="transition-[transform,color] duration-150 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--fg)]" />
         </span>
       </div>
-      <div className="px-1 pb-1 pt-7">
+      {/* flex-1 + mt-auto on the tags: they sit on the card's bottom edge,
+          so they line up across a row whatever the description length */}
+      <div className="flex flex-1 flex-col px-1 pb-1 pt-7">
         <h3 className="text-[15px] font-medium text-[var(--fg)]">{p.name}</h3>
         <p className="mt-1 line-clamp-2 text-[13px] leading-[1.55] text-[var(--fg-muted)]">
           {p.desc}
         </p>
+        {!!p.tech?.length && (
+          <ul aria-label="Tags" className="mt-auto flex flex-wrap gap-1 pt-3">
+            {p.tech.map((tag) => (
+              <li
+                key={tag}
+                className="rounded-full bg-[var(--bg)] px-2 py-0.5 text-[11px] text-[var(--fg-muted)]"
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </Link>
   );

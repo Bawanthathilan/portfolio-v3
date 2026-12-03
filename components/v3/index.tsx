@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import Link from 'next/link';
 import { useInView } from 'framer-motion';
 import { cn } from '@/utils/cn';
+import { FolderIcon, SECTION_FOLDERS } from './folder-icon';
 
 // Fades a block in the first time it scrolls into view. The motion itself is
 // the `.reveal` CSS transition in globals.scss.
@@ -44,15 +45,20 @@ export const Section = ({
 }) => (
   <section id={id} className="mt-24 scroll-mt-20">
     <Reveal>
-      <div className="mb-5 flex items-baseline justify-between gap-4">
-        <h2 className="font-mono text-xs lowercase text-[var(--fg-muted)]">
-          {title}
-          {meta !== undefined && (
-            <span className="text-[var(--fg-subtle)]">
-              <span className="mx-2">/</span>
-              {meta}
-            </span>
+      <div className="mb-5 flex items-center justify-between gap-4">
+        <h2 className="flex items-center gap-2.5 font-mono text-xs lowercase text-[var(--fg-muted)]">
+          {SECTION_FOLDERS[id] && (
+            <FolderIcon {...SECTION_FOLDERS[id]} className="shrink-0" />
           )}
+          <span>
+            {title}
+            {meta !== undefined && (
+              <span className="text-[var(--fg-subtle)]">
+                <span className="mx-2">/</span>
+                {meta}
+              </span>
+            )}
+          </span>
         </h2>
         {action && (
           <Link

@@ -52,13 +52,13 @@ export const recommendation = {
 // Each section id doubles as a dock command target.
 export const sections = [
   { id: 'work', label: 'Work' },
-  { id: 'kind-words', label: 'Kind words' },
   { id: 'projects', label: 'Projects' },
   { id: 'highlights', label: 'Highlights' },
   { id: 'certifications', label: 'Certifications' },
   { id: 'open-source', label: 'Open source' },
   { id: 'writing', label: 'Writing' },
   { id: 'off-the-clock', label: 'Off the clock' },
+  { id: 'kind-words', label: 'Kind words' },
   { id: 'contributions', label: 'Contributions' },
   { id: 'guestbook', label: 'Guestbook' }
 ];

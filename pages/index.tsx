@@ -16,13 +16,13 @@ export default function Home() {
     <>
       <Hero />
       <Work />
-      <KindWords />
       <Projects />
       <Highlights />
       <Certifications />
       <OpenSource />
       <Writing />
       <OffTheClock />
+      <KindWords />
       <Contributions />
       <Guestbook />
     </>

@@ -1,0 +1,57 @@
+# Bawantha Thilan
+
+> Senior Software Engineer at OREL IT in Colombo, and a /dev/3 (Skilled) developer at OpenMRS, the open source medical records platform. Based in Belihuloya, Sri Lanka (Asia/Colombo).
+
+I build full-stack systems and developer tools, mostly with React, Next.js and TypeScript, plus Java on the OpenMRS backend. At OpenMRS I'm trusted with code review, CI, leading sprints and pushing to modules, and I mentored for Google Summer of Code 2025.
+
+I've been at OREL IT since 2022, working on e-commerce platforms with 1,000+ active users and planogram software used by supermarket chains worldwide by 50,000+ active users. I write about what I learn on Medium.
+
+## Start here
+
+1. [agent.md](https://bawanthathilan.vercel.app/agent.md): the whole site, for AI agents.
+2. [Home](https://bawanthathilan.vercel.app): the portfolio, with work, projects, highlights, certifications, open source PRs, writing and GitHub contributions on one page.
+3. [Résumé](https://drive.google.com/drive/folders/191j6y4c-BGXbQJD_Lp5nZW7JnGIe2NDS?usp=sharing): the latest CV, on Google Drive.
+4. [GitHub](https://github.com/Bawanthathilan): open source work and experiments.
+
+## Work
+
+- **OREL IT**, Senior Software Engineer (Feb 2026 – present).
+- **OpenMRS**, Backend Engineering Fellow, part time (Jun – Aug 2026). Built a tool that captures metadata from OpenMRS servers so it can be documented and replayed elsewhere.
+- **OREL IT**, Software Engineer (Jul 2023 – Feb 2026). Built a complete e-commerce platform now serving 1,000+ active users, and contributed to planogram software used by 50,000+ people at supermarket chains worldwide.
+- **OREL IT**, Associate Software Engineer (Apr 2022 – Jul 2023). Built e-commerce solutions and static sites with Next.js.
+- **Apium Innovations**, Trainee Software Engineer (Apr – Oct 2021). Built two e-commerce platforms with Angular and Laravel.
+
+## Projects
+
+- [OpenMRS Metadata Export](https://github.com/openmrs/openmrs-module-metadataexport): captures metadata from a running OpenMRS server as an Initializer package so it can be replayed elsewhere. I built the backend and the O3 admin UI as an OpenMRS fellow. Java, React, TypeScript, Carbon.
+- [OpenMRS 3.x](https://github.com/openmrs/openmrs-esm-core): OpenMRS 3's React micro-frontends on IBM's Carbon Design System. [Docs](https://o3-docs.openmrs.org).
+- [Lumoz Studio](http://lumoz-v2.web.app/): a realtime AR tool for digital media creators. Research project; won a best paper award at ICAC 2021 and an NBQSA 2021 merit award.
+- [Anything Magnifier](https://github.com/Bawanthathilan/magnify-anything): a React component that puts a magnifying glass over any content. [npm](https://www.npmjs.com/package/magnify-anything).
+- [fetching-hashnode-posts](https://github.com/Bawanthathilan/get-hashnode-articles): a Node.js library to fetch your Hashnode articles. [npm](https://www.npmjs.com/package/fetching-hashnode-posts).
+- [COVID-19 Tracker](https://github.com/Bawanthathilan/COVID-19-SriLanka-Tracker): COVID-19 stats for Sri Lanka, in React. [Live](https://covidsl19.netlify.app/).
+
+## Highlights
+
+- [Contributor and code reviewer for OpenMRS 3.8.0](https://openmrs.atlassian.net/wiki/spaces/docs/pages/913113089/Release+Notes+3.8.0+2026-10) (October 2026), credited in the release notes for both.
+- [Google Summer of Code 2025 mentor](https://openmrs.atlassian.net/wiki/spaces/projects/pages/368967702/Performance+Testing+Enhancement+Project+GSoC+2025) for OpenMRS.
+- [Best Paper, HCI and Information Systems track](https://ieeexplore.ieee.org/document/9671102), International Conference on Advancements in Computing (ICAC) 2021, for Lumoz.
+- [NBQSA 2021 Merit Award](https://www.sliit.lk/blog/computing-news/the-nbqsa-the-ict-awards-2021-was-held-at-bmich/), business category, for Lumoz.
+
+## Certifications
+
+- [Microsoft Azure Fundamentals (AZ-900)](https://www.credly.com/badges/09b8c330-9401-48f7-927a-683a5b49df5d/public_url)
+- [Kubernetes Community Days Program Committee](https://www.credly.com/badges/98030dab-8152-4ef9-93a4-ee6f7297530e/public_url), CNCF, 2022
+
+## For people
+
+- [Home](https://bawanthathilan.vercel.app): the full portfolio.
+- [Guestbook](https://bawanthathilan.vercel.app/guestbook): sign in with GitHub and leave a note.
+- [OpenMRS Talk](https://talk.openmrs.org/u/bawanthathilan/summary): my OpenMRS community profile.
+- [Medium](https://medium.com/@bawantharathnayaka): articles.
+
+## Contact
+
+- Email: bawantharathnayaka@gmail.com
+- LinkedIn: https://www.linkedin.com/in/bawanthathilan/
+- X: https://twitter.com/ThilanBawantha
+- GitHub: https://github.com/Bawanthathilan

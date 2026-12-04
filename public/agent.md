@@ -41,7 +41,7 @@ He is also a long-time OpenMRS contributor at developer stage /dev/3 (Skilled), 
 
 ## Site map
 
-- `/`: home. Sections, in order: work, kind words, projects, highlights, certifications, open source, writing, off the clock, contributions, guestbook. Each has an anchor, for example `/#projects`.
+- `/`: home. Sections, in order: work, projects, highlights, certifications, open source, writing, off the clock, kind words, contributions, guestbook. Each has an anchor, for example `/#projects`.
 - `/guestbook`: sign in with GitHub to leave a note; only the name is shown.
 - `/llms.txt`: the short version, for a language model.
 - `/agent.md`: this file.

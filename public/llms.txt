@@ -23,6 +23,7 @@ I've been at OREL IT since 2022, working on e-commerce platforms with 1,000+ act
 
 ## Projects
 
+- [Recloom](https://www.recloom.online/): a free, native Mac screen recorder that makes recordings look produced, with smooth cursor-following zooms, wallpapers, on-device captions, a teleprompter and 4K export. Built in Swift and SwiftUI on ScreenCaptureKit and AVFoundation; everything stays on the Mac. Free, with a one-time Pro upgrade.
 - [OpenMRS Metadata Export](https://github.com/openmrs/openmrs-module-metadataexport): captures metadata from a running OpenMRS server as an Initializer package so it can be replayed elsewhere. I built the backend and the O3 admin UI as an OpenMRS fellow. Java, React, TypeScript, Carbon.
 - [OpenMRS 3.x](https://github.com/openmrs/openmrs-esm-core): OpenMRS 3's React micro-frontends on IBM's Carbon Design System. [Docs](https://o3-docs.openmrs.org).
 - [Lumoz Studio](http://lumoz-v2.web.app/): a realtime AR tool for digital media creators. Research project; won a best paper award at ICAC 2021 and an NBQSA 2021 merit award.

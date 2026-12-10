@@ -64,6 +64,13 @@ He is also a long-time OpenMRS contributor at developer stage /dev/3 (Skilled), 
 
 ## The work (newest first)
 
+### Recloom
+
+- Page: https://www.recloom.online/
+- What it is: his own native macOS screen recorder (Apple silicon, macOS 15+). Records screen, camera and mic, then an editor adds cursor-following zooms, wallpapers, captions, titles and trims.
+- How it's built: Swift, SwiftUI, ScreenCaptureKit, AVFoundation, Core Image, and Apple's Speech and Vision for on-device captions and blurring sensitive data. No account, nothing uploaded.
+- Model: free with 1080p export; a one-time Pro upgrade adds 4K, the glass lens zoom, burned-in captions, a teleprompter and automatic layouts.
+
 ### OpenMRS Metadata Export
 
 - Code: https://github.com/openmrs/openmrs-module-metadataexport
@@ -97,6 +104,7 @@ He is also a long-time OpenMRS contributor at developer stage /dev/3 (Skilled), 
 
 ## Where to start, by what a role needs
 
+- Product or indie building, or Apple platforms: Recloom.
 - Frontend or React: OpenMRS 3.x and the Metadata Export admin UI.
 - Full-stack or backend: OpenMRS Metadata Export (Java module plus UI).
 - Product engineering at scale: the OREL IT e-commerce and planogram work.
@@ -104,7 +112,7 @@ He is also a long-time OpenMRS contributor at developer stage /dev/3 (Skilled), 
 
 ## Skills
 
-- Languages and frameworks: TypeScript, JavaScript, React, Next.js, Node.js, Java, Angular, Laravel, Three.js.
+- Languages and frameworks: TypeScript, JavaScript, React, Next.js, Node.js, Java, Swift, SwiftUI, Angular, Laravel, Three.js.
 - Tools and platforms: Carbon Design System, micro-frontends, Supabase, Tailwind CSS, Azure (AZ-900), Kubernetes community (CNCF KCD program committee, 2022).
 - Spoken: English and Sinhala.
 

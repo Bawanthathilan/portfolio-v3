@@ -37,7 +37,6 @@ He is also a long-time OpenMRS contributor at developer stage /dev/3 (Skilled), 
 
 - `/`: opens the command dock, which jumps to any section.
 - The theme toggle in the navbar switches light and dark.
-- "Book a call" in the hero opens a Calera booking popup.
 
 ## Site map
 

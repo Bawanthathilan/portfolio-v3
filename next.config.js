@@ -2,6 +2,12 @@
 const nextConfig = {
   reactStrictMode: true,
 
+  experimental: {
+    // Set by `next upgrade --agent=security`: keeps future agent upgrades to
+    // security fixes.
+    agentUpgrade: 'security'
+  },
+
   images: {
     // Remote image hosts allowed for next/image
     remotePatterns: [

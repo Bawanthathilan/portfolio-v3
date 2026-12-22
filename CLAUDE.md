@@ -35,7 +35,7 @@ There are no automated tests and no ESLint config.
 - **`containers/v3/`**: page sections (hero, work, projects, highlights, certifications, open source, writing, off the clock, contributions, guestbook).
 - **`components/v3/`**: site UI: `Section`, `Card`, `Reveal` and icons (`index.tsx`), navbar, footer, dock, Spotify pill, `useHoverCard`.
 - **`components/lab/`**: components adapted from [ui lab](https://github.com/xevrion/ui-lab) (MIT). Each file names its source; keep the header and `THIRD_PARTY_NOTICES.md` when editing.
-- **`data/profile.ts`**: static profile content (name, location, hours, socials, OpenMRS stage) and the dock's section list. `data/index.ts` holds the guestbook fallback comments.
+- **`data/profile.ts`**: static profile content (name, location, hours, socials, OpenMRS stage) and the dock's section list.
 - **`queries/`**: Supabase queries (`index.ts`) and GitHub hooks (`github.ts`).
 - **`config/keys.tsx`**: all env vars; import keys from here, not `process.env`. Server-only secrets must not use the `NEXT_PUBLIC_` prefix (e.g. `GITHUB_TOKEN`).
 

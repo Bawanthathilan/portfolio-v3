@@ -4,7 +4,6 @@ import useSupabaseBrowser from '@/utils/supabase-browser';
 import { getGuestbookData } from '@/queries';
 import { useQuery } from '@supabase-cache-helpers/postgrest-react-query';
 import { Card, Pen, Section } from '@/components/v3';
-import { comments } from '@/data';
 import { Bone, SkeletonStatus } from '@/components/lab/skeleton';
 
 const QUOTE_TINTS = [
@@ -38,10 +37,10 @@ const Guestbook = () => {
   const supabase = useSupabaseBrowser();
   const { data, count, isLoading } = useQuery(getGuestbookData(supabase));
 
-  // Fall back to the static testimonials until the guestbook has entries.
-  const notes = data?.length
-    ? data.map((g) => ({ name: g.username ?? 'Anonymous', text: g.message }))
-    : comments.map((c) => ({ name: c.name, text: c.comment }));
+  const notes = (data ?? []).map((g) => ({
+    name: g.username ?? 'Anonymous',
+    text: g.message
+  }));
 
   return (
     <Section

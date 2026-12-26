@@ -4,7 +4,7 @@
 
 ## What this site is
 
-A one-page portfolio for Bawantha Thilan, with a guestbook. This file is a map of the site written for AI agents. [/llms.txt](https://bawanthathilan.vercel.app/llms.txt) is the short version. Some sections (open source PRs, writing, contributions, Spotify, PlayStation) load live in the browser, so they won't appear in the page's server HTML; the facts they summarise are below.
+A one-page portfolio for Bawantha Thilan, with a guestbook. This file is a map of the site written for AI agents. [/llms.txt](https://bawanthathilan.vercel.app/llms.txt) is the short version. Some sections (open source PRs, writing, Spotify, PlayStation) load live in the browser, so they won't appear in the page's server HTML; the facts they summarise are below.
 
 ## Identity
 
@@ -40,7 +40,7 @@ He is also a long-time OpenMRS contributor at developer stage /dev/3 (Skilled), 
 
 ## Site map
 
-- `/`: home. Sections, in order: work, projects, highlights, certifications, open source, community, talks, writing, off the clock, kind words, contributions, guestbook. Each has an anchor, for example `/#projects`.
+- `/`: home. Sections, in order: work, projects, highlights, certifications, open source, community, talks, writing, off the clock, kind words, guestbook. Each has an anchor, for example `/#projects`.
 - `/guestbook`: sign in with GitHub to leave a note; only the name is shown.
 - `/llms.txt`: the short version, for a language model.
 - `/agent.md`: this file.

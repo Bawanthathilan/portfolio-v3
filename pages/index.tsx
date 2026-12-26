@@ -10,7 +10,6 @@ import Community from '@/containers/v3/community';
 import Talks from '@/containers/v3/talks';
 import Writing from '@/containers/v3/writing';
 import OffTheClock from '@/containers/v3/off-the-clock';
-import Contributions from '@/containers/v3/contributions';
 import Guestbook from '@/containers/v3/guestbook';
 
 export default function Home() {
@@ -27,7 +26,6 @@ export default function Home() {
       <Writing />
       <OffTheClock />
       <KindWords />
-      <Contributions />
       <Guestbook />
     </>
   );

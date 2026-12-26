@@ -32,7 +32,7 @@ There are no automated tests and no ESLint config.
 
 ### Folders
 
-- **`containers/v3/`**: page sections (hero, work, projects, highlights, certifications, open source, writing, off the clock, contributions, guestbook).
+- **`containers/v3/`**: page sections (hero, work, projects, highlights, certifications, open source, community, talks, writing, off the clock, kind words, guestbook).
 - **`components/v3/`**: site UI: `Section`, `Card`, `Reveal` and icons (`index.tsx`), navbar, footer, dock, Spotify pill, `useHoverCard`.
 - **`components/lab/`**: components adapted from [ui lab](https://github.com/xevrion/ui-lab) (MIT). Each file names its source; keep the header and `THIRD_PARTY_NOTICES.md` when editing.
 - **`data/profile.ts`**: static profile content (name, location, hours, socials, OpenMRS stage) and the dock's section list.
@@ -42,7 +42,7 @@ There are no automated tests and no ESLint config.
 ### Data
 
 - **Supabase** (`useSupabaseBrowser()` from `utils/supabase-browser.ts`, queried with `@supabase-cache-helpers/postgrest-react-query`): `work`, `projects`, `achivements` (sic), `certifications`, `guestbook`. `projects` and `certifications` have a `display` flag; `work.description` and `projects.icon` drive the expandable rows and card icons. Regenerate `utils/database.types.ts` after schema changes.
-- **GitHub**: user stats and contributions are fetched in the browser; merged PRs go through `/api/github/prs`.
+- **GitHub**: user stats are fetched in the browser; merged PRs go through `/api/github/prs`.
 - **Medium**: posts via `api.rss2json.com`.
 - Images referenced from the database live in `public/logos`, `public/certs` and `public/project-icons`. Remote image domains must be listed in `next.config.js`.
 

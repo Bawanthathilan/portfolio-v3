@@ -150,14 +150,6 @@ const GLYPHS = {
       d="M23.9 22.3a4.7 4.7 0 0 1-5.6-6.6 4.7 4.7 0 1 0 5.6 6.6Z"
     />
   ),
-  grid: (c: string) => (
-    <g fill={c}>
-      <rect x="15.6" y="16.1" width="3.6" height="3.6" rx=".7" />
-      <rect x="20.8" y="16.1" width="3.6" height="3.6" rx=".7" opacity=".55" />
-      <rect x="15.6" y="21.3" width="3.6" height="3.6" rx=".7" opacity=".55" />
-      <rect x="20.8" y="21.3" width="3.6" height="3.6" rx=".7" />
-    </g>
-  ),
   book: (c: string) => (
     <path
       stroke={c}
@@ -181,7 +173,6 @@ export const SECTION_FOLDERS: Record<string, Folder> = {
   talks: { tint: 'lime', glyph: 'mic' },
   writing: { tint: 'graphite', glyph: 'pencil' },
   'off-the-clock': { tint: 'indigo', glyph: 'moon' },
-  contributions: { tint: 'teal', glyph: 'grid' },
   guestbook: { tint: 'red', glyph: 'book' }
 };
 

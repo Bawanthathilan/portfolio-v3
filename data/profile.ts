@@ -147,6 +147,5 @@ export const sections = [
   { id: 'writing', label: 'Writing' },
   { id: 'off-the-clock', label: 'Off the clock' },
   { id: 'kind-words', label: 'Kind words' },
-  { id: 'contributions', label: 'Contributions' },
   { id: 'guestbook', label: 'Guestbook' }
 ];

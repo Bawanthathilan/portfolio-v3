@@ -9,7 +9,7 @@ I've been at OREL IT since 2022, working on e-commerce platforms with 1,000+ act
 ## Start here
 
 1. [agent.md](https://bawanthathilan.vercel.app/agent.md): the whole site, for AI agents.
-2. [Home](https://bawanthathilan.vercel.app): the portfolio, with work, projects, highlights, certifications, open source PRs, writing and GitHub contributions on one page.
+2. [Home](https://bawanthathilan.vercel.app): the portfolio, with work, projects, highlights, certifications, open source PRs, community, talks and writing on one page.
 3. [Résumé](https://drive.google.com/drive/folders/191j6y4c-BGXbQJD_Lp5nZW7JnGIe2NDS?usp=sharing): the latest CV, on Google Drive.
 4. [GitHub](https://github.com/Bawanthathilan): open source work and experiments.
 

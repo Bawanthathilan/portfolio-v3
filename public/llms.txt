@@ -29,7 +29,15 @@ I've been at OREL IT since 2022, working on e-commerce platforms with 1,000+ act
 - [Lumoz Studio](http://lumoz-v2.web.app/): a realtime AR tool for digital media creators. Research project; won a best paper award at ICAC 2021 and an NBQSA 2021 merit award.
 - [Anything Magnifier](https://github.com/Bawanthathilan/magnify-anything): a React component that puts a magnifying glass over any content. [npm](https://www.npmjs.com/package/magnify-anything).
 - [fetching-hashnode-posts](https://github.com/Bawanthathilan/get-hashnode-articles): a Node.js library to fetch your Hashnode articles. [npm](https://www.npmjs.com/package/fetching-hashnode-posts).
-- [COVID-19 Tracker](https://github.com/Bawanthathilan/COVID-19-SriLanka-Tracker): COVID-19 stats for Sri Lanka, in React. [Live](https://covidsl19.netlify.app/).
+
+## Community
+
+- OpenMRS: squad lead for calendar enhancement.
+- OpenMRS: squad lead for the metadata export tool.
+- Organiser: KCD Sri Lanka ([2022](https://community2.cncf.io/events/details/cncf-kcd-sri-lanka-presents-kcd-sri-lanka-2022/), [2023](https://community2.cncf.io/events/details/cncf-kcd-sri-lanka-presents-kcd-sri-lanka-2023/)).
+- Vice president (2020): [SLIIT FOSS Community](https://www.sliitfoss.org/), organised many of its events at university.
+- Organiser and designer: [GitHub Field Day](https://x.com/GHFieldDaySL) Sri Lanka; did all the event design, including the social media posts.
+- Volunteer: Google DevFest.
 
 ## Highlights
 

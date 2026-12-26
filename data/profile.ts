@@ -49,6 +49,59 @@ export const recommendation = {
   link: 'https://www.linkedin.com/in/bawanthathilan/details/recommendations/'
 };
 
+// Community work outside of code: what I lead now and the events I've helped run.
+export const community: {
+  now: { name: string; org: string; role: string; desc: string }[];
+  before: {
+    name: string;
+    role: string;
+    href?: string;
+    years?: { label: string; href: string }[];
+  }[];
+} = {
+  now: [
+    {
+      name: 'Calendar enhancement',
+      org: 'OpenMRS',
+      role: 'Squad lead',
+      desc: 'Leading the squad improving scheduling and calendar views in the OpenMRS 3 frontend.'
+    },
+    {
+      name: 'Metadata export tool',
+      org: 'OpenMRS',
+      role: 'Squad lead',
+      desc: 'Leading the squad building a tool to export and move OpenMRS metadata between servers.'
+    }
+  ],
+  before: [
+    {
+      name: 'KCD Sri Lanka',
+      role: 'Organiser',
+      years: [
+        {
+          label: '2022',
+          href: 'https://community2.cncf.io/events/details/cncf-kcd-sri-lanka-presents-kcd-sri-lanka-2022/'
+        },
+        {
+          label: '2023',
+          href: 'https://community2.cncf.io/events/details/cncf-kcd-sri-lanka-presents-kcd-sri-lanka-2023/'
+        }
+      ]
+    },
+    {
+      name: 'GitHub Field Day',
+      role: 'Organiser and designer',
+      href: 'https://x.com/GHFieldDaySL'
+    },
+    {
+      name: 'SLIIT FOSS Community',
+      role: 'Vice president, 2020',
+      href: 'https://www.sliitfoss.org/'
+    },
+    { name: 'Google DevFest', role: 'Volunteer' }
+  ]
+};
+
 // Each section id doubles as a dock command target.
 export const sections = [
   { id: 'work', label: 'Work' },
@@ -56,6 +109,7 @@ export const sections = [
   { id: 'highlights', label: 'Highlights' },
   { id: 'certifications', label: 'Certifications' },
   { id: 'open-source', label: 'Open source' },
+  { id: 'community', label: 'Community' },
   { id: 'writing', label: 'Writing' },
   { id: 'off-the-clock', label: 'Off the clock' },
   { id: 'kind-words', label: 'Kind words' },

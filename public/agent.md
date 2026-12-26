@@ -40,7 +40,7 @@ He is also a long-time OpenMRS contributor at developer stage /dev/3 (Skilled), 
 
 ## Site map
 
-- `/`: home. Sections, in order: work, projects, highlights, certifications, open source, writing, off the clock, kind words, contributions, guestbook. Each has an anchor, for example `/#projects`.
+- `/`: home. Sections, in order: work, projects, highlights, certifications, open source, community, writing, off the clock, kind words, contributions, guestbook. Each has an anchor, for example `/#projects`.
 - `/guestbook`: sign in with GitHub to leave a note; only the name is shown.
 - `/llms.txt`: the short version, for a language model.
 - `/agent.md`: this file.
@@ -99,7 +99,15 @@ He is also a long-time OpenMRS contributor at developer stage /dev/3 (Skilled), 
 
 - [Anything Magnifier](https://www.npmjs.com/package/magnify-anything): a React magnifying-glass component.
 - [fetching-hashnode-posts](https://www.npmjs.com/package/fetching-hashnode-posts): a Node.js library for fetching Hashnode articles.
-- [COVID-19 Tracker](https://covidsl19.netlify.app/): COVID-19 stats for Sri Lanka.
+
+## Community
+
+- OpenMRS: squad lead for calendar enhancement.
+- OpenMRS: squad lead for the metadata export tool.
+- Organiser: KCD Sri Lanka ([2022](https://community2.cncf.io/events/details/cncf-kcd-sri-lanka-presents-kcd-sri-lanka-2022/), [2023](https://community2.cncf.io/events/details/cncf-kcd-sri-lanka-presents-kcd-sri-lanka-2023/)).
+- Vice president (2020): [SLIIT FOSS Community](https://www.sliitfoss.org/), organised many of its events at university.
+- Organiser and designer: [GitHub Field Day](https://x.com/GHFieldDaySL) Sri Lanka; did all the event design, including the social media posts.
+- Volunteer: Google DevFest.
 
 ## Where to start, by what a role needs
 

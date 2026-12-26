@@ -6,6 +6,7 @@ import Projects from '@/containers/v3/projects';
 import Highlights from '@/containers/v3/highlights';
 import Certifications from '@/containers/v3/certifications';
 import OpenSource from '@/containers/v3/open-source';
+import Community from '@/containers/v3/community';
 import Writing from '@/containers/v3/writing';
 import OffTheClock from '@/containers/v3/off-the-clock';
 import Contributions from '@/containers/v3/contributions';
@@ -20,6 +21,7 @@ export default function Home() {
       <Highlights />
       <Certifications />
       <OpenSource />
+      <Community />
       <Writing />
       <OffTheClock />
       <KindWords />

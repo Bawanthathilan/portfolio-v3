@@ -61,6 +61,12 @@ const TINTS = {
     bottom: '#7f89ef',
     glyph: '#4650bf'
   },
+  sky: {
+    back: '#1f9fc4',
+    top: '#8fe0f5',
+    bottom: '#4cc3e6',
+    glyph: '#17829f'
+  },
   red: { back: '#d94b4b', top: '#f8a3a3', bottom: '#ef7070', glyph: '#bf3d3d' }
 } satisfies Record<string, Tint>;
 
@@ -112,6 +118,13 @@ const GLYPHS = {
       <path d="M17.3 18v5M22.9 19.6c0 2.2-5.6 1.4-5.6 3.4" />
     </g>
   ),
+  people: (c: string) => (
+    <g stroke={c} {...STROKE}>
+      <circle cx="18" cy="18.4" r="1.7" />
+      <circle cx="22.6" cy="18.9" r="1.4" />
+      <path d="M15 24.6c.3-1.9 1.5-2.9 3-2.9s2.7 1 3 2.9M21.9 22.1c1.5-.2 2.8.6 3.1 2.5" />
+    </g>
+  ),
   pencil: (c: string) => (
     <path
       stroke={c}
@@ -152,6 +165,7 @@ export const SECTION_FOLDERS: Record<string, Folder> = {
   highlights: { tint: 'amber', glyph: 'star' },
   certifications: { tint: 'purple', glyph: 'medal' },
   'open-source': { tint: 'orange', glyph: 'branch' },
+  community: { tint: 'sky', glyph: 'people' },
   writing: { tint: 'graphite', glyph: 'pencil' },
   'off-the-clock': { tint: 'indigo', glyph: 'moon' },
   contributions: { tint: 'teal', glyph: 'grid' },

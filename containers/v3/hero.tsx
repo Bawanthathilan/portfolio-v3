@@ -139,7 +139,8 @@ const Hero = () => {
             OpenMRS
           </HoverPreviewLink>
           , the open source medical records platform used by health systems
-          around the world.
+          around the world. There I lead two squads, and before that I helped
+          run developer communities in Sri Lanka.
         </p>
         <p>
           I build full-stack systems and developer tools, mostly with React,

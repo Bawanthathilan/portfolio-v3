@@ -40,7 +40,7 @@ He is also a long-time OpenMRS contributor at developer stage /dev/3 (Skilled), 
 
 ## Site map
 
-- `/`: home. Sections, in order: work, projects, highlights, certifications, open source, community, writing, off the clock, kind words, contributions, guestbook. Each has an anchor, for example `/#projects`.
+- `/`: home. Sections, in order: work, projects, highlights, certifications, open source, community, talks, writing, off the clock, kind words, contributions, guestbook. Each has an anchor, for example `/#projects`.
 - `/guestbook`: sign in with GitHub to leave a note; only the name is shown.
 - `/llms.txt`: the short version, for a language model.
 - `/agent.md`: this file.
@@ -108,6 +108,13 @@ He is also a long-time OpenMRS contributor at developer stage /dev/3 (Skilled), 
 - Vice president (2020): [SLIIT FOSS Community](https://www.sliitfoss.org/), organised many of its events at university.
 - Organiser and designer: [GitHub Field Day](https://x.com/GHFieldDaySL) Sri Lanka; did all the event design, including the social media posts.
 - Volunteer: Google DevFest.
+
+## Talks
+
+- Lightning talk, GSoC Mentor Summit 2025 (Germany): Performance Testing Enhancement Project.
+- [GSoC 2026: Appointments Calendar Project](https://www.youtube.com/watch?v=5s6nDwmcST0), OpenMRS.
+- [From First Contribution to GSoC Mentor](https://www.youtube.com/watch?v=glIBz9cI6gI), interview on Manpreet Talks.
+- [From GSoC Student to Mentor: Ganesh's OpenMRS Journey](https://www.youtube.com/watch?v=1XpIWM_O1lM), OpenMRS.
 
 ## Where to start, by what a role needs
 

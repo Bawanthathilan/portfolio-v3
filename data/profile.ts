@@ -102,6 +102,39 @@ export const community: {
   ]
 };
 
+// Talks and interviews. `video` is a YouTube id; the thumbnail comes from it.
+export const talks: {
+  title: string;
+  event: string;
+  href?: string;
+  video?: string;
+  image?: string;
+}[] = [
+  {
+    title: 'Performance Testing Enhancement Project',
+    event: 'Lightning talk, GSoC Mentor Summit 2025, Germany',
+    image: '/talks/gsoc-mentor-summit.jpg'
+  },
+  {
+    title: 'GSoC 2026: Appointments Calendar Project',
+    event: 'OpenMRS',
+    href: 'https://www.youtube.com/watch?v=5s6nDwmcST0&t=72s',
+    video: '5s6nDwmcST0'
+  },
+  {
+    title: 'From First Contribution to GSoC Mentor',
+    event: 'Interview, Manpreet Talks',
+    href: 'https://www.youtube.com/watch?v=glIBz9cI6gI&t=31s',
+    video: 'glIBz9cI6gI'
+  },
+  {
+    title: "From GSoC Student to Mentor: Ganesh's OpenMRS Journey",
+    event: 'OpenMRS',
+    href: 'https://www.youtube.com/watch?v=1XpIWM_O1lM&t=17s',
+    video: '1XpIWM_O1lM'
+  }
+];
+
 // Each section id doubles as a dock command target.
 export const sections = [
   { id: 'work', label: 'Work' },
@@ -110,6 +143,7 @@ export const sections = [
   { id: 'certifications', label: 'Certifications' },
   { id: 'open-source', label: 'Open source' },
   { id: 'community', label: 'Community' },
+  { id: 'talks', label: 'Talks' },
   { id: 'writing', label: 'Writing' },
   { id: 'off-the-clock', label: 'Off the clock' },
   { id: 'kind-words', label: 'Kind words' },

@@ -102,8 +102,8 @@ He is also a long-time OpenMRS contributor at developer stage /dev/3 (Skilled), 
 
 ## Community
 
-- OpenMRS: squad lead for calendar enhancement.
-- OpenMRS: squad lead for the metadata export tool.
+- OpenMRS: squad lead for [calendar enhancement](https://openmrs.atlassian.net/jira/polaris/projects/OMRS/ideas/view/87e4773e-f5d7-4bae-8cf8-777194dd1b09?selectedIssue=OMRS-378).
+- OpenMRS: squad lead for the [metadata export tool](https://openmrs.atlassian.net/jira/polaris/projects/OMRS/ideas/view/87e4773e-f5d7-4bae-8cf8-777194dd1b09?selectedIssue=OMRS-382).
 - Organiser: KCD Sri Lanka ([2022](https://community2.cncf.io/events/details/cncf-kcd-sri-lanka-presents-kcd-sri-lanka-2022/), [2023](https://community2.cncf.io/events/details/cncf-kcd-sri-lanka-presents-kcd-sri-lanka-2023/)).
 - Vice president (2020): [SLIIT FOSS Community](https://www.sliitfoss.org/), organised many of its events at university.
 - Organiser and designer: [GitHub Field Day](https://x.com/GHFieldDaySL) Sri Lanka; did all the event design, including the social media posts.

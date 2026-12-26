@@ -51,7 +51,13 @@ export const recommendation = {
 
 // Community work outside of code: what I lead now and the events I've helped run.
 export const community: {
-  now: { name: string; org: string; role: string; desc: string }[];
+  now: {
+    name: string;
+    org: string;
+    role: string;
+    desc: string;
+    href?: string;
+  }[];
   before: {
     name: string;
     role: string;
@@ -64,13 +70,15 @@ export const community: {
       name: 'Calendar enhancement',
       org: 'OpenMRS',
       role: 'Squad lead',
-      desc: 'Leading the squad improving scheduling and calendar views in the OpenMRS 3 frontend.'
+      desc: 'Leading the squad improving scheduling and calendar views in the OpenMRS 3 frontend.',
+      href: 'https://openmrs.atlassian.net/jira/polaris/projects/OMRS/ideas/view/87e4773e-f5d7-4bae-8cf8-777194dd1b09?selectedIssue=OMRS-378'
     },
     {
       name: 'Metadata export tool',
       org: 'OpenMRS',
       role: 'Squad lead',
-      desc: 'Leading the squad building a tool to export and move OpenMRS metadata between servers.'
+      desc: 'Leading the squad building a tool to export and move OpenMRS metadata between servers.',
+      href: 'https://openmrs.atlassian.net/jira/polaris/projects/OMRS/ideas/view/87e4773e-f5d7-4bae-8cf8-777194dd1b09?selectedIssue=OMRS-382'
     }
   ],
   before: [

@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Card, Section } from '@/components/v3';
+import { ArrowUpRight, Card, Section } from '@/components/v3';
 import { community } from '@/data/profile';
 
 const Label = ({ children }: { children: React.ReactNode }) => (
@@ -28,16 +28,25 @@ const Community = () => (
     <Card className="p-1.5">
       <ul>
         {community.now.map((c) => (
-          <li key={c.name} className="px-2.5 py-2.5">
-            <div className="flex items-baseline justify-between gap-4">
-              <span className="text-[13px] text-[var(--fg)]">{c.name}</span>
-              <span className="shrink-0 font-mono text-[11px] text-[var(--fg-muted)]">
-                {c.role}, {c.org}
+          <li key={c.name}>
+            <Link
+              href={c.href ?? '#'}
+              target="_blank"
+              className="group block rounded-xl px-2.5 py-2.5"
+            >
+              <span className="flex items-baseline justify-between gap-4">
+                <span className="flex items-center gap-1 text-[13px] text-[var(--fg)] transition-colors duration-150 group-hover:text-[var(--fg-muted)]">
+                  {c.name}
+                  <ArrowUpRight className="text-[var(--fg-muted)] transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </span>
+                <span className="shrink-0 font-mono text-[11px] text-[var(--fg-muted)]">
+                  {c.role}, {c.org}
+                </span>
               </span>
-            </div>
-            <p className="mt-0.5 text-[13px] leading-[1.55] text-[var(--fg-muted)]">
-              {c.desc}
-            </p>
+              <span className="mt-0.5 block text-[13px] leading-[1.55] text-[var(--fg-muted)]">
+                {c.desc}
+              </span>
+            </Link>
           </li>
         ))}
       </ul>

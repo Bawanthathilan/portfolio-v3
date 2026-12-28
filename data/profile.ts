@@ -110,7 +110,7 @@ export const community: {
   ]
 };
 
-// Talks and interviews. `video` is a YouTube id; the thumbnail comes from it.
+// The talk I gave, then video podcasts I've been on. `video` is a YouTube id; the thumbnail comes from it.
 export const talks: {
   title: string;
   event: string;
@@ -125,19 +125,19 @@ export const talks: {
   },
   {
     title: 'GSoC 2026: Appointments Calendar Project',
-    event: 'OpenMRS',
+    event: 'Video podcast, OpenMRS',
     href: 'https://www.youtube.com/watch?v=5s6nDwmcST0&t=72s',
     video: '5s6nDwmcST0'
   },
   {
     title: 'From First Contribution to GSoC Mentor',
-    event: 'Interview, Manpreet Talks',
+    event: 'Video podcast, Manpreet Talks',
     href: 'https://www.youtube.com/watch?v=glIBz9cI6gI&t=31s',
     video: 'glIBz9cI6gI'
   },
   {
     title: "From GSoC Student to Mentor: Ganesh's OpenMRS Journey",
-    event: 'OpenMRS',
+    event: 'Video podcast, OpenMRS',
     href: 'https://www.youtube.com/watch?v=1XpIWM_O1lM&t=17s',
     video: '1XpIWM_O1lM'
   }
@@ -151,7 +151,7 @@ export const sections = [
   { id: 'certifications', label: 'Certifications' },
   { id: 'open-source', label: 'Open source' },
   { id: 'community', label: 'Community' },
-  { id: 'talks', label: 'Talks' },
+  { id: 'talks', label: 'Talks & podcasts' },
   { id: 'writing', label: 'Writing' },
   { id: 'off-the-clock', label: 'Off the clock' },
   { id: 'kind-words', label: 'Kind words' },

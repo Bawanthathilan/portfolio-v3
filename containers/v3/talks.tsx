@@ -21,7 +21,7 @@ const Thumb = ({ src }: { src?: string }) => (
 const Talks = () => (
   <Section
     id="talks"
-    title="talks"
+    title="talks & podcasts"
     meta={String(talks.length).padStart(2, '0')}
   >
     <Card className="p-1.5">

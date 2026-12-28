@@ -39,12 +39,12 @@ I've been at OREL IT since 2022, working on e-commerce platforms with 1,000+ act
 - Organiser and designer: [GitHub Field Day](https://x.com/GHFieldDaySL) Sri Lanka; did all the event design, including the social media posts.
 - Volunteer: Google DevFest.
 
-## Talks
+## Talks and podcasts
 
 - Lightning talk, GSoC Mentor Summit 2025 (Germany): Performance Testing Enhancement Project.
-- [GSoC 2026: Appointments Calendar Project](https://www.youtube.com/watch?v=5s6nDwmcST0), OpenMRS.
-- [From First Contribution to GSoC Mentor](https://www.youtube.com/watch?v=glIBz9cI6gI), interview on Manpreet Talks.
-- [From GSoC Student to Mentor: Ganesh's OpenMRS Journey](https://www.youtube.com/watch?v=1XpIWM_O1lM), OpenMRS.
+- [GSoC 2026: Appointments Calendar Project](https://www.youtube.com/watch?v=5s6nDwmcST0) (video podcast), OpenMRS.
+- [From First Contribution to GSoC Mentor](https://www.youtube.com/watch?v=glIBz9cI6gI), video podcast on Manpreet Talks.
+- [From GSoC Student to Mentor: Ganesh's OpenMRS Journey](https://www.youtube.com/watch?v=1XpIWM_O1lM) (video podcast), OpenMRS.
 
 ## Highlights
 

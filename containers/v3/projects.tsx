@@ -9,16 +9,6 @@ import { ArrowUpRight, Section, Star } from '@/components/v3';
 import { profile } from '@/data/profile';
 import { Bone, SkeletonStatus } from '@/components/lab/skeleton';
 
-// Soft top-left wash per card, cycled by index.
-const TINTS = [
-  'from-pink-500/[0.10]',
-  'from-light-blue-500/[0.10]',
-  'from-amber-500/[0.10]',
-  'from-deep-purple-500/[0.10]',
-  'from-green-500/[0.10]',
-  'from-orange-500/[0.10]'
-];
-
 type Project = {
   id: number;
   name: string | null;
@@ -31,7 +21,7 @@ type Project = {
   tech: string[] | null;
 };
 
-const ProjectCard = ({ p, i }: { p: Project; i: number }) => {
+const ProjectCard = ({ p }: { p: Project }) => {
   const { data: stars } = useRepoStars(p.github);
   const href = p.web && p.web !== '#' ? p.web : p.github ?? '#';
 
@@ -39,9 +29,7 @@ const ProjectCard = ({ p, i }: { p: Project; i: number }) => {
     <Link
       href={href}
       target="_blank"
-      className={`group relative flex flex-col overflow-hidden rounded-2xl bg-[var(--card)] bg-gradient-to-br ${
-        TINTS[i % TINTS.length]
-      } to-transparent p-3 transition-transform duration-150 ease-out active:scale-[0.985]`}
+      className="group relative flex flex-col overflow-hidden rounded-2xl bg-[var(--card)] p-3 transition-transform duration-150 ease-out active:scale-[0.985]"
     >
       <div className="flex items-start justify-between">
         <span className="grid h-10 w-10 place-items-center overflow-hidden rounded-xl bg-[var(--bg)] text-sm font-semibold text-[var(--fg)] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-105 group-hover:duration-200 group-hover:ease-out group-focus-visible:-rotate-6 group-focus-visible:scale-105">
@@ -141,8 +129,8 @@ const Projects = () => {
         <ProjectsSkeleton />
       ) : (
         <div className="grid gap-2 sm:grid-cols-2">
-          {projects.map((p, i) => (
-            <ProjectCard key={p.id} p={p} i={i} />
+          {projects.map((p) => (
+            <ProjectCard key={p.id} p={p} />
           ))}
         </div>
       )}

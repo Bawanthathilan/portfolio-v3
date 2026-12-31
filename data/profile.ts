@@ -121,6 +121,7 @@ export const talks: {
   {
     title: 'Performance Testing Enhancement Project',
     event: 'Lightning talk, GSoC Mentor Summit 2025, Germany',
+    href: 'https://docs.google.com/presentation/d/1YlmlE5DQKObDSL2sn1ludKKraUYFnZxVMCnpOeOiqSQ/edit?usp=sharing',
     image: '/talks/gsoc-mentor-summit.jpg'
   },
   {

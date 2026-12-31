@@ -111,7 +111,7 @@ He is also a long-time OpenMRS contributor at developer stage /dev/3 (Skilled), 
 
 ## Talks and podcasts
 
-- Lightning talk, GSoC Mentor Summit 2025 (Germany): Performance Testing Enhancement Project.
+- Lightning talk, GSoC Mentor Summit 2025 (Germany): [Performance Testing Enhancement Project](https://docs.google.com/presentation/d/1YlmlE5DQKObDSL2sn1ludKKraUYFnZxVMCnpOeOiqSQ/edit?usp=sharing) (slides).
 - [GSoC 2026: Appointments Calendar Project](https://www.youtube.com/watch?v=5s6nDwmcST0) (video podcast), OpenMRS.
 - [From First Contribution to GSoC Mentor](https://www.youtube.com/watch?v=glIBz9cI6gI), video podcast on Manpreet Talks.
 - [From GSoC Student to Mentor: Ganesh's OpenMRS Journey](https://www.youtube.com/watch?v=1XpIWM_O1lM) (video podcast), OpenMRS.

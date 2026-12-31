@@ -8,7 +8,15 @@ interface MediumPost {
   title: string;
   link: string;
   pubDate: string;
+  description?: string;
 }
+
+// rss2json leaves `thumbnail` empty for Medium, so take the post's first image
+// from its HTML. Matching the CDN host skips Medium's 1px tracking image.
+const getThumbnail = (post: MediumPost) =>
+  post.description?.match(
+    /<img[^>]+src="(https:\/\/cdn-images-1\.medium\.com\/[^"]+)"/
+  )?.[1];
 
 const fetchPosts = async (): Promise<MediumPost[]> => {
   const res = await fetch(
@@ -35,23 +43,39 @@ const Writing = () => {
       action={{ label: 'All writing', href: profile.socials.medium }}
     >
       <ul className="dim-siblings">
-        {posts.slice(0, 5).map((post) => {
+        {posts.slice(0, 5).map((post, i) => {
           // rss2json returns "YYYY-MM-DD HH:mm:ss"; make it ISO-parsable.
           const date = new Date(post.pubDate.replace(' ', 'T'));
+          // Only the latest post shows its thumbnail.
+          const thumbnail = i === 0 ? getThumbnail(post) : undefined;
           return (
             <li key={post.link}>
               <Link
                 href={post.link}
                 target="_blank"
-                className="group flex items-baseline gap-6 py-2"
+                className="group block py-2"
               >
-                <span className="w-14 shrink-0 font-mono text-[11px] text-[var(--fg-subtle)] transition-colors duration-150 group-hover:text-[var(--fg-muted)]">
-                  {date.toLocaleDateString('en-US', { month: 'short' })} &apos;
-                  {String(date.getFullYear()).slice(2)}
+                <span className="flex items-baseline gap-6">
+                  <span className="w-14 shrink-0 font-mono text-[11px] text-[var(--fg-subtle)] transition-colors duration-150 group-hover:text-[var(--fg-muted)]">
+                    {date.toLocaleDateString('en-US', { month: 'short' })}{' '}
+                    &apos;
+                    {String(date.getFullYear()).slice(2)}
+                  </span>
+                  <span className="text-sm text-[var(--fg)] underline decoration-transparent underline-offset-[5px] transition-[text-decoration-color] duration-150 group-hover:decoration-[var(--line-strong)]">
+                    {post.title}
+                  </span>
                 </span>
-                <span className="text-sm text-[var(--fg)] underline decoration-transparent underline-offset-[5px] transition-[text-decoration-color] duration-150 group-hover:decoration-[var(--line-strong)]">
-                  {post.title}
-                </span>
+                {thumbnail && (
+                  // Plain img: Medium's CDN blocks server requests, which is
+                  // how next/image would fetch it.
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={thumbnail}
+                    alt=""
+                    loading="lazy"
+                    className="mt-3 block h-auto w-full rounded-lg"
+                  />
+                )}
               </Link>
             </li>
           );

@@ -179,7 +179,7 @@ export function HoverPreviewLink({
             }}
           >
             <motion.span
-              className="block overflow-hidden rounded-xl bg-[var(--bg)] p-1 shadow-xl ring-1 ring-[var(--line)]"
+              className="block overflow-hidden rounded bg-[var(--bg)] p-1 shadow-xl ring-1 ring-[var(--line)]"
               style={{ transformOrigin: below ? '50% 0%' : '50% 100%' }}
               initial={
                 reduceMotion
@@ -205,8 +205,8 @@ export function HoverPreviewLink({
                 transition: { duration: 0.12, ease: EASE_OUT }
               }}
             >
-              {/* Concentric: 12px card = 8px image + 4px padding */}
-              <span className="block h-[104px] overflow-hidden rounded-lg bg-[var(--card)] outline outline-1 -outline-offset-1 outline-[var(--line)]">
+              {/* Card 6px, image 4px: tight corners throughout */}
+              <span className="block h-[104px] overflow-hidden rounded bg-[var(--card)] outline outline-1 -outline-offset-1 outline-[var(--line)]">
                 {image}
               </span>
               <span className="block px-2 pb-1.5 pt-2">

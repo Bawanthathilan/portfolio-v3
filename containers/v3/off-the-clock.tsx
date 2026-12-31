@@ -169,10 +169,10 @@ const PhotoTile = ({
     onClick={onOpen}
     className={`group flex flex-col ${
       wide ? 'sm:flex-row sm:items-center sm:gap-4' : ''
-    } rounded-2xl bg-[var(--card)] p-1.5 text-left transition-[background-color,transform] duration-150 ease-out hover:bg-[var(--card-hover)] active:scale-[0.985] ${className}`}
+    } rounded-md bg-[var(--card)] p-1.5 text-left transition-[background-color,transform] duration-150 ease-out hover:bg-[var(--card-hover)] active:scale-[0.985] ${className}`}
   >
     <div
-      className={`relative w-full flex-1 overflow-hidden rounded-xl ${
+      className={`relative w-full flex-1 overflow-hidden rounded ${
         wide
           ? 'min-h-[180px] sm:min-h-[200px] sm:w-[55%] sm:flex-none'
           : 'min-h-[110px] sm:min-h-[180px]'
@@ -228,9 +228,9 @@ const FanTile = ({
     type="button"
     onClick={onOpen}
     aria-label={`${title}, ${sub}`}
-    className={`group flex flex-col rounded-2xl bg-[var(--card)] p-1.5 text-left transition-[background-color,transform] duration-150 ease-out hover:bg-[var(--card-hover)] active:scale-[0.985] ${className}`}
+    className={`group flex flex-col rounded-md bg-[var(--card)] p-1.5 text-left transition-[background-color,transform] duration-150 ease-out hover:bg-[var(--card-hover)] active:scale-[0.985] ${className}`}
   >
-    <div className="relative min-h-[260px] w-full flex-1 overflow-hidden rounded-xl bg-[var(--card-hover)]">
+    <div className="relative min-h-[260px] w-full flex-1 overflow-hidden rounded bg-[var(--card-hover)]">
       {/* A soft glow of the front photo behind the stack */}
       <Image
         src={photos[1].src}
@@ -242,7 +242,7 @@ const FanTile = ({
       {photos.map((photo, i) => (
         <span
           key={photo.src}
-          className={`absolute left-1/2 top-1/2 aspect-[3/4] w-[34%] overflow-hidden rounded-lg shadow-xl ring-1 ring-black/10 transition-transform duration-300 ease-out motion-reduce:transition-none ${FAN[i].rest} ${FAN[i].hover}`}
+          className={`absolute left-1/2 top-1/2 aspect-[3/4] w-[34%] overflow-hidden rounded shadow-xl ring-1 ring-black/10 transition-transform duration-300 ease-out motion-reduce:transition-none ${FAN[i].rest} ${FAN[i].hover}`}
         >
           <Image
             src={photo.src}
@@ -456,14 +456,14 @@ const GamesDialog = ({
         {games.map((g) => (
           <li
             key={`${g.name}|${g.platform}`}
-            className="flex items-center gap-3 rounded-xl px-3 py-2"
+            className="flex items-center gap-3 rounded px-3 py-2"
           >
             <Image
               src={g.icon}
               alt=""
               width={44}
               height={44}
-              className="h-11 w-11 shrink-0 rounded-lg bg-[var(--card)] object-cover"
+              className="h-11 w-11 shrink-0 rounded bg-[var(--card)] object-cover"
             />
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm text-[var(--fg)]">
@@ -537,7 +537,7 @@ const OffTheClock = () => {
           disabled={!canOpenGames}
           aria-haspopup="dialog"
           onClick={() => setGamesOpen(true)}
-          className="group flex flex-col justify-between rounded-2xl bg-[var(--card)] p-1.5 text-left transition-[background-color,transform] duration-150 ease-out enabled:hover:bg-[var(--card-hover)] enabled:active:scale-[0.985]"
+          className="group flex flex-col justify-between rounded-md bg-[var(--card)] p-1.5 text-left transition-[background-color,transform] duration-150 ease-out enabled:hover:bg-[var(--card-hover)] enabled:active:scale-[0.985]"
         >
           {/* Phones: two covers fit the half-width tile; the third joins on wider screens */}
           <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
@@ -547,7 +547,7 @@ const OffTheClock = () => {
                 title={g.played ? `${g.title} · ${g.played} played` : g.title}
                 // Covers lift one after another on hover, then settle together
                 style={{ '--d': `${i * 40}ms` } as React.CSSProperties}
-                className={`relative aspect-[3/4] items-end ${i > 1 ? 'hidden sm:flex' : 'flex'} overflow-hidden rounded-lg bg-gradient-to-br ${g.tile} p-2 transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:[transition-delay:var(--d)]`}
+                className={`relative aspect-[3/4] items-end ${i > 1 ? 'hidden sm:flex' : 'flex'} overflow-hidden rounded bg-gradient-to-br ${g.tile} p-2 transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:[transition-delay:var(--d)]`}
               >
                 {g.mark && (
                   <span className="absolute right-1.5 top-1 text-[10px] font-medium uppercase tracking-wider text-white/60">

@@ -91,10 +91,10 @@ const Hero = () => {
           width={64}
           height={64}
           priority
-          className="h-16 w-16 rounded-2xl object-cover ring-1 ring-[var(--line)]"
+          className="h-16 w-16 rounded-md object-cover ring-1 ring-[var(--line)]"
         />
         <div>
-          <h1 className="text-[26px] font-medium leading-tight tracking-[-0.02em] text-[var(--fg)]">
+          <h1 className="font-display text-[26px] font-normal leading-tight tracking-[-0.01em] text-[var(--fg)]">
             {profile.name}
           </h1>
           <p className="mt-1 text-[13px] text-[var(--fg-muted)]">

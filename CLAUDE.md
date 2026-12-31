@@ -50,7 +50,8 @@ There are no automated tests and no ESLint config.
 
 - **Theme colours are CSS variables** in `styles/globals.scss` (`--bg`, `--card`, `--fg`, `--fg-muted`, `--line`, …), defined for `:root` and `.dark`. Use them as `bg-[var(--card)]`. Dark mode is `next-themes` with the `dark` class on `<html>`.
 - Tailwind 3.3 can't put an opacity modifier on a CSS-variable colour, and its opacity scale has no 15/35/45… steps; use `color-mix(...)` or an explicit value like `bg-green-500/[0.15]`. Colour names such as `deep-purple` and `light-blue` come from Material Tailwind (`withMT` in `tailwind.config.js`).
-- Font: Geist (Geist Mono for `font-mono`), loaded in `pages/_document.tsx`.
+- Fonts: Special Gothic for text, Special Gothic Expanded One (`font-display`, a single weight, so pair it with `font-normal`) for names and titles, Sometype Mono for `font-mono`. Loaded in `pages/_document.tsx`.
+- Corners are tight: cards and popovers `rounded-md` (6px), images, icon tiles and rows inside them `rounded` (4px), tags `rounded-sm` (2px). Only buttons, pills and avatars are `rounded-full`.
 - Layout: a single `max-w-[672px]` column. Sections use `<Section id title meta action>` from `components/v3`.
 - `@/` maps to the repo root; use `cn()` from `utils/cn.ts` for conditional classes.
 - Prettier: `singleQuote: true`, `semi: true`, `trailingComma: "none"`, `printWidth: 80`.

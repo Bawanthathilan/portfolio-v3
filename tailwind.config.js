@@ -23,8 +23,14 @@ module.exports = withMT({
         'in-out': 'cubic-bezier(0.77, 0, 0.175, 1)'
       },
       fontFamily: {
-        sans: ["'Geist'", "'Helvetica Neue'", 'sans-serif'],
-        mono: ["'Geist Mono'", 'monospace']
+        // Names and titles only: one heavy, wide weight
+        display: [
+          "'Special Gothic Expanded One'",
+          "'Arial Black'",
+          'sans-serif'
+        ],
+        sans: ["'Special Gothic'", "'Helvetica Neue'", 'sans-serif'],
+        mono: ["'Sometype Mono'", 'monospace']
       }
     }
   }

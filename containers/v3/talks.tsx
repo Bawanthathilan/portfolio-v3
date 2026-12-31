@@ -5,7 +5,7 @@ import { talks } from '@/data/profile';
 
 // 16:9 thumbnail: a photo from the talk, or the video's YouTube frame.
 const Thumb = ({ src }: { src?: string }) => (
-  <span className="relative block aspect-video w-28 shrink-0 overflow-hidden rounded-lg bg-[var(--line)] sm:w-32">
+  <span className="relative block aspect-video w-28 shrink-0 overflow-hidden rounded bg-[var(--line)] sm:w-32">
     {src && (
       // eslint-disable-next-line @next/next/no-img-element
       <img
@@ -45,7 +45,7 @@ const Talks = () => (
               </span>
             </>
           );
-          const row = 'group flex items-center gap-3 rounded-xl px-2 py-2';
+          const row = 'group flex items-center gap-3 rounded px-2 py-2';
 
           return (
             <li key={t.title}>

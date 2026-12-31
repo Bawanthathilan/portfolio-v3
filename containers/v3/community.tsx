@@ -32,7 +32,7 @@ const Community = () => (
             <Link
               href={c.href ?? '#'}
               target="_blank"
-              className="group block rounded-xl px-2.5 py-2.5"
+              className="group block rounded px-2.5 py-2.5"
             >
               <span className="flex items-baseline justify-between gap-4">
                 <span className="flex items-center gap-1 text-[13px] text-[var(--fg)] transition-colors duration-150 group-hover:text-[var(--fg-muted)]">

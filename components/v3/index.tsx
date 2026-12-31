@@ -83,9 +83,7 @@ export const Card = ({
   className?: string;
   children?: React.ReactNode;
 }) => (
-  <div className={cn('rounded-2xl bg-[var(--card)]', className)}>
-    {children}
-  </div>
+  <div className={cn('rounded-md bg-[var(--card)]', className)}>{children}</div>
 );
 
 type IconProps = { className?: string; size?: number };

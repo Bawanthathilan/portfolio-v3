@@ -34,7 +34,7 @@ const OpenSource = () => {
           max={6}
           tooltipAlign="start"
           // Dark card tooltip: "owner/repo · ★ 1.2K"
-          tooltipClassName="flex max-w-[calc(100vw-96px)] items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--card)] px-3 py-1.5 font-mono text-[13px] text-[var(--fg)] shadow-lg"
+          tooltipClassName="flex max-w-[calc(100vw-96px)] items-center gap-2 rounded border border-[var(--line)] bg-[var(--card)] px-3 py-1.5 font-mono text-[13px] text-[var(--fg)] shadow-lg"
           people={owners.map((o) => ({
             name:
               o.stars === null
@@ -80,7 +80,7 @@ const OpenSource = () => {
               <Link
                 href={pr.url}
                 target="_blank"
-                className="group flex items-center gap-3 rounded-xl px-2.5 py-2.5"
+                className="group flex items-center gap-3 rounded px-2.5 py-2.5"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img

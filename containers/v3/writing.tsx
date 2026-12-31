@@ -73,7 +73,7 @@ const Writing = () => {
                     src={thumbnail}
                     alt=""
                     loading="lazy"
-                    className="mt-3 block h-auto w-full rounded-lg"
+                    className="mt-3 block h-auto w-full rounded"
                   />
                 )}
               </Link>

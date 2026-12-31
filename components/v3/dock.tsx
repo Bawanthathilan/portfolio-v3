@@ -164,7 +164,7 @@ const Dock = () => {
           {/* No open/close animation: this is summoned from the keyboard and
               should feel instant, like Raycast. */}
           {open && (
-            <ul className="absolute inset-x-0 bottom-full mb-2 max-h-[320px] overflow-y-auto rounded-2xl border border-[var(--line)] bg-[color-mix(in_srgb,var(--bg)_95%,transparent)] p-1.5 shadow-2xl backdrop-blur-xl">
+            <ul className="absolute inset-x-0 bottom-full mb-2 max-h-[320px] overflow-y-auto rounded-md border border-[var(--line)] bg-[color-mix(in_srgb,var(--bg)_95%,transparent)] p-1.5 shadow-2xl backdrop-blur-xl">
               {commands.map((c, i) => (
                 <li key={c.label + c.hint}>
                   <button
@@ -174,7 +174,7 @@ const Dock = () => {
                     onClick={() => run(c, 'smooth')}
                     onMouseEnter={() => setActive(i)}
                     className={cn(
-                      'flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-[13px] text-[var(--fg)]',
+                      'flex w-full items-center justify-between gap-3 rounded px-3 py-2 text-left text-[13px] text-[var(--fg)]',
                       i === active && 'bg-[var(--card)]'
                     )}
                   >

@@ -221,7 +221,7 @@ function Layer({
               : { opacity: 0, scale: 0.98, transition: CLOSE }
           }
           className={cn(
-            'pointer-events-auto relative flex max-h-[min(680px,100%)] w-[440px] max-w-full flex-col rounded-2xl bg-[var(--bg)] p-6 shadow-[0_0_0_1px_var(--line),0_16px_48px_-12px_rgb(0_0_0/0.35)] outline-none',
+            'pointer-events-auto relative flex max-h-[min(680px,100%)] w-[440px] max-w-full flex-col rounded-md bg-[var(--bg)] p-6 shadow-[0_0_0_1px_var(--line),0_16px_48px_-12px_rgb(0_0_0/0.35)] outline-none',
             className
           )}
         >
@@ -246,7 +246,7 @@ function Layer({
           </button>
           <h2
             id={`${id}-title`}
-            className="pr-8 text-lg font-semibold tracking-tight text-[var(--fg)]"
+            className="pr-8 font-display text-base font-normal text-[var(--fg)]"
           >
             {title}
           </h2>

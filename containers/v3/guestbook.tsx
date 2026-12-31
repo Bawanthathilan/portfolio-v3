@@ -76,7 +76,7 @@ const Guestbook = () => {
         )}
         <Link
           href="/guestbook"
-          className="group flex min-h-[140px] flex-col justify-between rounded-2xl border border-dashed border-[var(--line-strong)] p-4 text-[var(--fg-muted)] transition-colors hover:bg-[var(--card)] hover:text-[var(--fg)]"
+          className="group flex min-h-[140px] flex-col justify-between rounded-md border border-dashed border-[var(--line-strong)] p-4 text-[var(--fg-muted)] transition-colors hover:bg-[var(--card)] hover:text-[var(--fg)]"
         >
           <Pen size={16} />
           <span className="text-[13px]">Leave a note</span>

@@ -29,10 +29,10 @@ const ProjectCard = ({ p }: { p: Project }) => {
     <Link
       href={href}
       target="_blank"
-      className="group relative flex flex-col overflow-hidden rounded-2xl bg-[var(--card)] p-3 transition-transform duration-150 ease-out active:scale-[0.985]"
+      className="group relative flex flex-col overflow-hidden rounded-md bg-[var(--card)] p-3 transition-transform duration-150 ease-out active:scale-[0.985]"
     >
       <div className="flex items-start justify-between">
-        <span className="grid h-10 w-10 place-items-center overflow-hidden rounded-xl bg-[var(--bg)] text-sm font-semibold text-[var(--fg)] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-105 group-hover:duration-200 group-hover:ease-out group-focus-visible:-rotate-6 group-focus-visible:scale-105">
+        <span className="grid h-10 w-10 place-items-center overflow-hidden rounded bg-[var(--bg)] text-sm font-semibold text-[var(--fg)] transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.04] motion-safe:group-focus-visible:scale-[1.04]">
           {/* Icon first; the old image (often a screenshot) is the fallback.
               SVG icons sit centred as a glyph; raster icons (logos) fill the
               tile like an app icon, since they often have a solid background. */}
@@ -71,7 +71,9 @@ const ProjectCard = ({ p }: { p: Project }) => {
       {/* flex-1 + mt-auto on the tags: they sit on the card's bottom edge,
           so they line up across a row whatever the description length */}
       <div className="flex flex-1 flex-col px-1 pb-1 pt-7">
-        <h3 className="text-[15px] font-medium text-[var(--fg)]">{p.name}</h3>
+        <h3 className="font-display text-sm font-normal text-[var(--fg)]">
+          {p.name}
+        </h3>
         <p className="mt-1 line-clamp-2 text-[13px] leading-[1.55] text-[var(--fg-muted)]">
           {p.desc}
         </p>
@@ -80,7 +82,7 @@ const ProjectCard = ({ p }: { p: Project }) => {
             {p.tech.map((tag) => (
               <li
                 key={tag}
-                className="rounded-full bg-[var(--bg)] px-2 py-0.5 text-[11px] text-[var(--fg-muted)]"
+                className="rounded-sm bg-[var(--bg)] px-1.5 py-0.5 text-[11px] text-[var(--fg-muted)]"
               >
                 {tag}
               </li>
@@ -97,8 +99,8 @@ const ProjectsSkeleton = () => (
   <SkeletonStatus label="Loading projects">
     <div className="grid gap-2 sm:grid-cols-2">
       {['w-28', 'w-36', 'w-24', 'w-32'].map((title, i) => (
-        <div key={i} className="rounded-2xl bg-[var(--card)] p-3">
-          <Bone className="h-10 w-10 rounded-xl" />
+        <div key={i} className="rounded-md bg-[var(--card)] p-3">
+          <Bone className="h-10 w-10 rounded" />
           <div className="space-y-2.5 px-1 pb-1 pt-7">
             <Bone className={`h-3.5 ${title}`} />
             <Bone className="h-2.5 w-full" />

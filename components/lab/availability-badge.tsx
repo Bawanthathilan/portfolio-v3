@@ -403,7 +403,7 @@ export function AvailabilityBadge({
           ref={card}
           style={{
             clipPath: open
-              ? 'inset(0 0 0 0 round 16px)'
+              ? 'inset(0 0 0 0 round 6px)'
               : `inset(0 ${clip.right}px ${clip.bottom}px 0 round 16px)`
           }}
           className={cn(

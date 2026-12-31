@@ -91,7 +91,7 @@ const Guestbook = () => {
             <ArrowRight className="rotate-180 transition-transform duration-200 ease-out group-hover:-translate-x-0.5" />
             Back home
           </Link>
-          <h1 className="text-[26px] font-medium tracking-[-0.02em] text-[var(--fg)]">
+          <h1 className="font-display text-[26px] font-normal tracking-[-0.01em] text-[var(--fg)]">
             Guestbook
           </h1>
           <p className="mt-2 text-sm leading-[1.6] text-[var(--fg-muted)]">

@@ -28,7 +28,7 @@ const CertificationsSkeleton = () => (
       {['w-40', 'w-32'].map((title, i) => (
         <div
           key={i}
-          className="flex items-center gap-4 rounded-2xl bg-[var(--card)] p-3"
+          className="flex items-center gap-4 rounded-md bg-[var(--card)] p-3"
         >
           <Bone className="h-14 w-14 shrink-0" />
           <span className="flex-1 space-y-2">
@@ -66,7 +66,7 @@ const Certifications = () => {
                 href={c.link ?? '#'}
                 target="_blank"
                 aria-label={`${c.name}${meta ? `, ${meta}` : ''}, verify on Credly`}
-                className="group flex items-center gap-4 rounded-2xl bg-[var(--card)] p-3 transition-[background-color,transform] duration-150 ease-out hover:bg-[var(--card-hover)] active:scale-[0.985]"
+                className="group flex items-center gap-4 rounded-md bg-[var(--card)] p-3 transition-[background-color,transform] duration-150 ease-out hover:bg-[var(--card-hover)] active:scale-[0.985]"
               >
                 {/* Tilts in quickly on hover, springs back on leave */}
                 <span className="relative h-14 w-14 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-105 group-hover:duration-200 group-hover:ease-out group-focus-visible:-rotate-6 group-focus-visible:scale-105">

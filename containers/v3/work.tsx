@@ -18,6 +18,20 @@ const LOGOS: Record<string, string> = {
 const isCurrent = (end: string | null) =>
   !end || ['current', 'now', 'present'].includes(end.toLowerCase());
 
+// Timeline rule from one logo down to the next, with a 4px gap at each end.
+// It belongs to the upper row, so it stretches as that row opens. Rows are 4px
+// apart; a logo starts 10px into its row, or 14px where it is centred beside
+// the two-line text (`sm` and up, loaded rows only).
+const Rail = ({ className }: { className?: string }) => (
+  <span
+    aria-hidden
+    className={cn(
+      'pointer-events-none absolute -bottom-2.5 left-4 top-[46px] w-px -translate-x-1/2 bg-[var(--line-strong)]',
+      className
+    )}
+  />
+);
+
 // Placeholder rows shaped like the real ones (logo, company, role and the
 // dates on the right), so nothing shifts when the data arrives.
 const SKELETON_ROWS = [
@@ -31,8 +45,9 @@ const WorkSkeleton = () => (
   <SkeletonStatus label="Loading work experience">
     <ul className="space-y-1">
       {SKELETON_ROWS.map((row, i) => (
-        <li key={i} className="flex items-center gap-3 py-2.5">
-          <Bone className="h-8 w-8 shrink-0 rounded-lg" />
+        <li key={i} className="relative flex items-center gap-3 py-2.5">
+          {i < SKELETON_ROWS.length - 1 && <Rail />}
+          <Bone className="h-8 w-8 shrink-0 rounded" />
           <span className="flex-1 space-y-2">
             <Bone className={`h-3 ${row.title}`} />
             <Bone className={`h-2.5 ${row.role}`} />
@@ -74,15 +89,18 @@ const Work = () => {
               isCurrent(w.endYear) ? 'Present' : w.endYear
             }`;
             return (
-              <li key={w.id}>
+              <li key={w.id} className="relative">
+                {i < items.length - 1 && (
+                  <Rail className="sm:-bottom-3.5 sm:top-[50px]" />
+                )}
                 <button
                   type="button"
                   onClick={() => expandable && setPicked(expanded ? null : i)}
                   aria-expanded={expandable ? expanded : undefined}
-                  className="group -mx-2 flex w-[calc(100%+1rem)] items-start gap-3 rounded-xl px-2 py-2.5 text-left sm:items-center"
+                  className="group -mx-2 flex w-[calc(100%+1rem)] items-start gap-3 rounded px-2 py-2.5 text-left sm:items-center"
                 >
                   <span className="relative shrink-0">
-                    <span className="grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-lg bg-[var(--card-hover)] text-[13px] font-semibold text-[var(--fg)] ring-1 ring-inset ring-[var(--line)]">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded bg-[var(--card-hover)] text-[13px] font-semibold text-[var(--fg)] ring-1 ring-inset ring-[var(--line)]">
                       {LOGOS[name.trim().toLowerCase()] ? (
                         <Image
                           src={LOGOS[name.trim().toLowerCase()]}

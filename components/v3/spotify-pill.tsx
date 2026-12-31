@@ -105,12 +105,12 @@ const SpotifyPill = () => {
               if (!(e.target as HTMLElement).closest('a')) close();
             }}
             {...cardMotion}
-            className="absolute left-0 top-0 z-30 w-[320px] max-w-[calc(100vw-32px)] rounded-2xl border border-[var(--line)] bg-[var(--card)] p-4 shadow-2xl"
+            className="absolute left-0 top-0 z-30 w-[320px] max-w-[calc(100vw-32px)] rounded-md border border-[var(--line)] bg-[var(--card)] p-4 shadow-2xl"
           >
             <div className="-mt-0.5">{pillRow}</div>
 
             <div className="mt-4 flex items-center gap-3">
-              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-[var(--card-hover)]">
+              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded bg-[var(--card-hover)]">
                 {data?.albumImageUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img

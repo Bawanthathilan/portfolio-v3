@@ -13,7 +13,7 @@ const SITE = {
   title: 'Bawantha Thilan — Senior Software Engineer',
   description:
     'Senior Software Engineer at OREL IT and /dev/3 OpenMRS developer. I build full-stack systems and developer tools with React, Next.js and TypeScript.',
-  image: 'https://bawanthathilan.vercel.app/og.png',
+  image: 'https://bawanthathilan.vercel.app/og.png?v=2',
   imageAlt:
     'Bawantha Thilan, Senior Software Engineer and Open Source Contributor'
 };
@@ -27,7 +27,8 @@ export default function App({ Component, pageProps, session }: any) {
         <meta name="title" content={SITE.title} />
         <meta name="description" content={SITE.description} />
 
-        {/* Link previews (og.png: 1200x630, made to match the site) */}
+        {/* Link previews (og.png: 1200x630, made to match the site;
+            bump ?v= when it changes, since apps cache previews by URL) */}
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Bawantha Thilan" />
         <meta property="og:url" content={SITE.url} />

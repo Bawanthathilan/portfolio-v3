@@ -1,11 +1,12 @@
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import useSupabaseBrowser from '@/utils/supabase-browser';
 import { getProjectsData } from '@/queries';
 import { useQuery } from '@supabase-cache-helpers/postgrest-react-query';
 import { useRepoStars } from '@/queries/github';
 import { ArrowUpRight, Section, Star } from '@/components/v3';
+import { ProjectArt } from '@/components/v3/project-art';
+import { cn } from '@/utils/cn';
 import { profile } from '@/data/profile';
 import { Bone, SkeletonStatus } from '@/components/lab/skeleton';
 
@@ -21,91 +22,163 @@ type Project = {
   tech: string[] | null;
 };
 
-const ProjectCard = ({ p }: { p: Project }) => {
+// Bento slots. Columns are 4/3/3 on larger screens; on phones there are two,
+// where only a pair of small cards shares a row.
+//   tall  | wide  wide
+//   tall  | art   text
+//   wide  wide  | text
+type Slot = {
+  // Which way the card is laid out
+  kind: 'tall' | 'wide' | 'art' | 'text';
+  className: string;
+};
+
+const TALL: Slot = {
+  kind: 'tall',
+  className: 'col-span-2 sm:col-span-1 sm:row-span-2'
+};
+const WIDE: Slot = { kind: 'wide', className: 'col-span-2' };
+const FULL: Slot = { kind: 'wide', className: 'col-span-2 sm:col-span-3' };
+const ART: Slot = { kind: 'art', className: '' };
+const TEXT: Slot = { kind: 'text', className: '' };
+const LAST: Slot = { kind: 'text', className: 'col-span-2 sm:col-span-1' };
+
+// Six projects fill the pattern; the shorter ones close the grid without a
+// hole when the count isn't a multiple of six.
+const PATTERNS: Slot[][] = [
+  [],
+  [FULL],
+  [WIDE, LAST],
+  [TALL, WIDE, WIDE],
+  [TALL, WIDE, ART, TEXT],
+  [TALL, WIDE, ART, TEXT, FULL],
+  [TALL, WIDE, ART, TEXT, WIDE, LAST]
+];
+
+const slotsFor = (count: number): Slot[] => [
+  ...Array.from({ length: Math.floor(count / 6) }, () => PATTERNS[6]).flat(),
+  ...PATTERNS[count % 6]
+];
+
+// Projects come newest first; these go after the rest, into the smaller slots.
+const LESS_PROMINENT = ['fetching-hashnode-posts'];
+
+const isLessProminent = (p: Project) =>
+  LESS_PROMINENT.includes(p.name?.trim().toLowerCase() ?? '');
+
+const GRID =
+  'grid grid-cols-2 gap-2 sm:grid-cols-[minmax(0,4fr)_minmax(0,3fr)_minmax(0,3fr)]';
+
+const ProjectCard = ({ p, slot }: { p: Project; slot: Slot }) => {
   const { data: stars } = useRepoStars(p.github);
   const href = p.web && p.web !== '#' ? p.web : p.github ?? '#';
+  const { kind } = slot;
 
-  return (
-    <Link
-      href={href}
-      target="_blank"
-      className="group relative flex flex-col overflow-hidden rounded-md bg-[var(--card)] p-3 transition-transform duration-150 ease-out active:scale-[0.985]"
-    >
-      <div className="flex items-start justify-between">
-        <span className="grid h-10 w-10 place-items-center overflow-hidden rounded bg-[var(--bg)] text-sm font-semibold text-[var(--fg)] transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.04] motion-safe:group-focus-visible:scale-[1.04]">
-          {/* Icon first; the old image (often a screenshot) is the fallback.
-              SVG icons sit centred as a glyph; raster icons (logos) fill the
-              tile like an app icon, since they often have a solid background. */}
-          {p.icon ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={p.icon}
-              alt=""
-              className={
-                p.icon.endsWith('.svg')
-                  ? 'h-5 w-5'
-                  : 'h-full w-full object-cover'
-              }
-            />
-          ) : p.img ? (
-            <Image
-              src={p.img}
-              alt=""
-              width={40}
-              height={40}
-              className="h-full w-full object-cover"
-            />
-          ) : (
-            p.name?.charAt(0)
-          )}
-        </span>
-        <span className="flex items-center gap-2 pr-1 pt-1 text-xs text-[var(--fg-muted)]">
-          {!!stars && (
-            <span className="flex items-center gap-1 tabular-nums">
-              <Star className="text-amber-400" /> {stars.toLocaleString()}
-            </span>
-          )}
-          <ArrowUpRight className="transition-[transform,color] duration-150 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--fg)]" />
-        </span>
-      </div>
-      {/* flex-1 + mt-auto on the tags: they sit on the card's bottom edge,
-          so they line up across a row whatever the description length */}
-      <div className="flex flex-1 flex-col px-1 pb-1 pt-7">
-        <h3 className="font-display text-sm font-normal text-[var(--fg)]">
-          {p.name}
-        </h3>
-        <p className="mt-1 line-clamp-2 text-[13px] leading-[1.55] text-[var(--fg-muted)]">
-          {p.desc}
-        </p>
+  const title = (
+    <h3 className="font-display text-sm font-normal leading-snug text-[var(--fg)]">
+      {p.name}
+    </h3>
+  );
+  const about = (
+    <>
+      <p className="line-clamp-3 text-[13px] leading-[1.5] text-[var(--fg-muted)]">
+        {p.desc}
+      </p>
+      <div className="mt-2.5 flex flex-wrap items-center gap-1 text-[11px] text-[var(--fg-muted)]">
+        {!!stars && (
+          <span className="mr-1 flex items-center gap-1 tabular-nums">
+            <Star className="text-amber-400" /> {stars.toLocaleString()}
+          </span>
+        )}
         {!!p.tech?.length && (
-          <ul aria-label="Tags" className="mt-auto flex flex-wrap gap-1 pt-3">
+          <ul aria-label="Tags" className="contents">
             {p.tech.map((tag) => (
-              <li
-                key={tag}
-                className="rounded-sm bg-[var(--bg)] px-1.5 py-0.5 text-[11px] text-[var(--fg-muted)]"
-              >
+              <li key={tag} className="rounded-sm bg-[var(--bg)] px-1.5 py-0.5">
                 {tag}
               </li>
             ))}
           </ul>
         )}
+        <ArrowUpRight className="ml-auto shrink-0 transition-[transform,color] duration-150 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--fg)]" />
       </div>
+    </>
+  );
+  const art = <ProjectArt name={p.name} icon={p.icon} />;
+
+  return (
+    <Link
+      href={href}
+      target="_blank"
+      className={cn(
+        'group relative flex flex-col rounded-md bg-[var(--card)] transition-transform duration-150 ease-out active:scale-[0.985]',
+        slot.className
+      )}
+    >
+      {kind === 'tall' && (
+        <>
+          <div className="px-4 pt-4">{title}</div>
+          <div className="my-4 flex-1 px-3">{art}</div>
+          <div className="px-4 pb-4">{about}</div>
+        </>
+      )}
+      {kind === 'wide' && (
+        <div className="flex min-h-[204px] flex-1">
+          <div className="flex w-[53%] shrink-0 flex-col justify-end gap-1.5 p-4 pr-1">
+            {title}
+            <div>{about}</div>
+          </div>
+          <div className="relative flex-1 overflow-hidden rounded-r-md">
+            {art}
+          </div>
+        </div>
+      )}
+      {kind === 'art' && (
+        <>
+          <div className="relative h-32 shrink-0">{art}</div>
+          <div className="flex flex-1 flex-col justify-end gap-1.5 px-4 pb-4">
+            {title}
+            <div>{about}</div>
+          </div>
+        </>
+      )}
+      {kind === 'text' && (
+        <>
+          <div className="flex flex-col gap-1.5 px-4 pt-4">
+            {title}
+            <div>{about}</div>
+          </div>
+          <div className="relative mt-3 min-h-[116px] flex-1 overflow-hidden rounded-b-md">
+            {art}
+          </div>
+        </>
+      )}
     </Link>
   );
 };
 
-// Card placeholders: icon tile, then name and two lines of description.
+// Placeholders in the same slots, so the grid keeps its shape as it loads.
+const SKELETON_HEIGHTS = {
+  tall: 'min-h-[400px]',
+  wide: 'min-h-[204px]',
+  art: 'min-h-[256px]',
+  text: 'min-h-[256px]'
+};
+
 const ProjectsSkeleton = () => (
   <SkeletonStatus label="Loading projects">
-    <div className="grid gap-2 sm:grid-cols-2">
-      {['w-28', 'w-36', 'w-24', 'w-32'].map((title, i) => (
-        <div key={i} className="rounded-md bg-[var(--card)] p-3">
-          <Bone className="h-10 w-10 rounded" />
-          <div className="space-y-2.5 px-1 pb-1 pt-7">
-            <Bone className={`h-3.5 ${title}`} />
-            <Bone className="h-2.5 w-full" />
-            <Bone className="h-2.5 w-2/3" />
-          </div>
+    <div className={GRID}>
+      {PATTERNS[6].map((slot, i) => (
+        <div
+          key={i}
+          className={cn(
+            'flex flex-col justify-end gap-2.5 rounded-md bg-[var(--card)] p-4',
+            SKELETON_HEIGHTS[slot.kind],
+            slot.className
+          )}
+        >
+          <Bone className="h-3.5 w-24" />
+          <Bone className="h-2.5 w-full max-w-[160px]" />
+          <Bone className="h-2.5 w-2/3 max-w-[110px]" />
         </div>
       ))}
     </div>
@@ -115,7 +188,10 @@ const ProjectsSkeleton = () => (
 const Projects = () => {
   const supabase = useSupabaseBrowser();
   const { data, isLoading } = useQuery(getProjectsData(supabase));
-  const projects = (data ?? []) as Project[];
+  const projects = ([...(data ?? [])] as Project[]).sort(
+    (a, b) => Number(isLessProminent(a)) - Number(isLessProminent(b))
+  );
+  const slots = slotsFor(projects.length);
 
   return (
     <Section
@@ -130,9 +206,9 @@ const Projects = () => {
       {isLoading ? (
         <ProjectsSkeleton />
       ) : (
-        <div className="grid gap-2 sm:grid-cols-2">
-          {projects.map((p) => (
-            <ProjectCard key={p.id} p={p} />
+        <div className={GRID}>
+          {projects.map((p, i) => (
+            <ProjectCard key={p.id} p={p} slot={slots[i]} />
           ))}
         </div>
       )}

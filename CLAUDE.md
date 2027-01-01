@@ -19,14 +19,15 @@ There are no automated tests and no ESLint config.
 
 **Next.js 13 Pages Router**, React 18, TypeScript, Tailwind CSS 3.3.
 
-| Route             | File                              | Notes                                                |
-| ----------------- | --------------------------------- | ---------------------------------------------------- |
-| `/`               | `pages/index.tsx`                 | Composes the `containers/v3/*` sections              |
-| `/guestbook`      | `pages/guestbook.tsx`             | Sign in with GitHub (NextAuth) to leave a note       |
-| `/api/auth/*`     | `pages/api/auth/[...nextauth].js` | NextAuth GitHub provider                             |
-| `/api/spotify`    | `pages/api/spotify.ts`            | Now playing / last played (`utils/spotify.js`)       |
-| `/api/github/prs` | `pages/api/github/prs.ts`         | Merged PRs with line counts, edge-cached for an hour |
-| `/api/psn/games`  | `pages/api/psn/games.ts`          | Recently played PS games via `psn-api` (`PSN_NPSSO`) |
+| Route             | File                              | Notes                                                  |
+| ----------------- | --------------------------------- | ------------------------------------------------------ |
+| `/`               | `pages/index.tsx`                 | Composes the `containers/v3/*` sections                |
+| `/guestbook`      | `pages/guestbook.tsx`             | Sign in with GitHub (NextAuth) to leave a note         |
+| `/badges`         | `pages/badges.tsx`                | 3D event badges on lanyards (`eventBadges` in `data/`) |
+| `/api/auth/*`     | `pages/api/auth/[...nextauth].js` | NextAuth GitHub provider                               |
+| `/api/spotify`    | `pages/api/spotify.ts`            | Now playing / last played (`utils/spotify.js`)         |
+| `/api/github/prs` | `pages/api/github/prs.ts`         | Merged PRs with line counts, edge-cached for an hour   |
+| `/api/psn/games`  | `pages/api/psn/games.ts`          | Recently played PS games via `psn-api` (`PSN_NPSSO`)   |
 
 `components/layout` wraps every page (via `_app.tsx`) with the navbar, footer and the `/` command dock.
 
@@ -34,6 +35,7 @@ There are no automated tests and no ESLint config.
 
 - **`containers/v3/`**: page sections (hero, work, projects, highlights, certifications, open source, community, talks, writing, off the clock, kind words, guestbook).
 - **`components/v3/`**: site UI: `Section`, `Card`, `Reveal` and icons (`index.tsx`), navbar, footer, dock, Spotify pill, `useHoverCard`.
+- **`components/v3/badge-stage.tsx`**: the 3D scene for `/badges` (three.js, `@react-three/fiber`, `@react-three/rapier`). Load it only through `next/dynamic` with `ssr: false`, so other pages don't download it. Fiber stays on v8 and rapier on v1 while the site is on React 18.
 - **`components/lab/`**: components adapted from [ui lab](https://github.com/xevrion/ui-lab) (MIT). Each file names its source; keep the header and `THIRD_PARTY_NOTICES.md` when editing.
 - **`data/profile.ts`**: static profile content (name, location, hours, socials, OpenMRS stage) and the dock's section list.
 - **`queries/`**: Supabase queries (`index.ts`) and GitHub hooks (`github.ts`).

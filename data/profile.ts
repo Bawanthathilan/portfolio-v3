@@ -110,6 +110,82 @@ export const community: {
   ]
 };
 
+// Badges from events I've been part of, shown in 3D on /badges. The artwork is
+// cleaned up from photos of the real badges; `holder` ones hang in a clear
+// plastic sleeve, the rest are punched straight through.
+export type EventBadge = {
+  id: string;
+  event: string;
+  role: string;
+  image: string;
+  // Card width in scene units, and the artwork's height / width
+  width: number;
+  ratio: number;
+  // Corner radius of the card itself
+  radius: number;
+  holder?: boolean;
+  lanyard: {
+    color: string;
+    width: number;
+    text?: string;
+    stripe?: string[];
+  };
+  clip: 'steel' | 'black';
+};
+
+export const eventBadges: EventBadge[] = [
+  {
+    id: 'gsoc-mentor-summit',
+    event: 'GSoC Mentor Summit 2025',
+    role: 'Mentor, OpenMRS',
+    image: '/badges/gsoc-mentor-summit.webp',
+    width: 1.5,
+    ratio: 1.48,
+    radius: 0.02,
+    holder: true,
+    lanyard: { color: '#2c3a9e', width: 0.3, text: 'Google Summer of Code' },
+    clip: 'steel'
+  },
+  {
+    id: 'google-io-extended',
+    event: 'Google I/O Extended Sri Lanka',
+    role: 'Volunteer',
+    image: '/badges/google-io-extended.webp',
+    width: 1.75,
+    ratio: 1290 / 1100,
+    radius: 0.02,
+    lanyard: { color: '#1f9d55', width: 0.2 },
+    clip: 'steel'
+  },
+  {
+    id: 'github-universe',
+    event: 'GitHub Universe 2022 Watch Party',
+    role: 'Volunteer',
+    image: '/badges/github-universe.webp',
+    width: 1.35,
+    ratio: 1.4,
+    radius: 0.02,
+    holder: true,
+    lanyard: {
+      color: '#26262b',
+      width: 0.22,
+      stripe: ['#7f8ff0', '#f2d94e', '#ee6b2f']
+    },
+    clip: 'steel'
+  },
+  {
+    id: 'github-field-day',
+    event: 'GitHub Field Day',
+    role: 'Organiser and designer',
+    image: '/badges/github-field-day.webp',
+    width: 1.55,
+    ratio: 1.5,
+    radius: 0.11,
+    lanyard: { color: '#3a413f', width: 0.2 },
+    clip: 'black'
+  }
+];
+
 // The talk I gave, then video podcasts I've been on. `video` is a YouTube id; the thumbnail comes from it.
 export const talks: {
   title: string;

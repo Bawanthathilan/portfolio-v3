@@ -27,19 +27,21 @@ const fetchPosts = async (): Promise<MediumPost[]> => {
 };
 
 const Writing = () => {
-  const { data: posts = [] } = useQuery<MediumPost[]>({
+  const { data: posts = [], isLoading } = useQuery<MediumPost[]>({
     queryKey: ['medium-posts'],
     queryFn: fetchPosts,
     staleTime: 1000 * 60 * 10
   });
 
-  if (!posts.length) return null;
+  // The heading shows while posts load, so links to the section have somewhere
+  // to land.
+  if (!posts.length && !isLoading) return null;
 
   return (
     <Section
       id="writing"
       title="writing"
-      meta={String(posts.length).padStart(2, '0')}
+      meta={isLoading ? undefined : String(posts.length).padStart(2, '0')}
       action={{ label: 'All writing', href: profile.socials.medium }}
     >
       <ul className="dim-siblings">

@@ -1,8 +1,7 @@
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Card, Section } from '@/components/v3';
-import { community, eventBadges } from '@/data/profile';
+import { ArrowUpRight, Card, Section } from '@/components/v3';
+import { community } from '@/data/profile';
 
 const Label = ({ children }: { children: React.ReactNode }) => (
   <p className="mb-2 font-mono text-[11px] lowercase text-[var(--fg-subtle)]">
@@ -90,31 +89,6 @@ const Community = () => (
         ))}
       </ul>
     </div>
-
-    <Link
-      href="/badges"
-      className="group mt-6 flex items-center justify-between gap-4 rounded-md bg-[var(--card)] px-4 py-3 transition-[background-color,transform] duration-150 ease-out hover:bg-[var(--card-hover)] active:scale-[0.985]"
-    >
-      <span className="flex items-center gap-1 text-[13px] text-[var(--fg)]">
-        Event badges
-        <ArrowRight className="text-[var(--fg-muted)] transition-transform duration-150 ease-out group-hover:translate-x-0.5" />
-      </span>
-      {/* The badges themselves, as a small fanned stack */}
-      <span className="flex items-center pr-1" aria-hidden>
-        {eventBadges.map((badge, i) => (
-          <Image
-            key={badge.id}
-            src={badge.image}
-            alt=""
-            width={28}
-            height={Math.round(28 * badge.ratio)}
-            sizes="56px"
-            className="-ml-2 rounded-sm shadow-[0_0_0_1px_var(--line-strong)] transition-transform duration-200 ease-out first:ml-0 motion-safe:group-hover:-translate-y-0.5"
-            style={{ rotate: `${(i - 1.5) * 5}deg` }}
-          />
-        ))}
-      </span>
-    </Link>
   </Section>
 );
 
